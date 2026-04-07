@@ -1,0 +1,55 @@
+<div class="container py-5">
+    <div class="card shadow-lg border-0 rounded-3">
+        <div class="card-header bg-light text-center py-4">
+            <h2 class="fw-bold text-secondary m-0">EDICION DE HUESPED</h2>
+        </div>
+
+        <div class="card-body p-4">
+            <form>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">ID:</label>
+                    <input type="number" class="form-control form-control-lg shadow-sm"
+                        name="id" [(ngModel)]="huespedId" readonly>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">NOMBRE:</label>
+                    <input type="text" class="form-control form-control-lg shadow-sm"
+                        name="nombre" [(ngModel)]="huesped.nombre">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">EMAIL:</label>
+                    <input type="email" class="form-control form-control-lg shadow-sm"
+                        name="email" [(ngModel)]="huesped.email">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">TELÉFONO:</label>
+                    <input type="text" class="form-control form-control-lg shadow-sm"
+                        name="telefono" [(ngModel)]="huesped.telefono">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">TIPO IDENTIFICACIÓN:</label>
+                    <select class="form-select form-select-lg shadow-sm"
+                        name="tipoIdentificacion" [(ngModel)]="huesped.tipoIdentificacion">
+                        <option value="INE">INE</option>
+                        <option value="PASAPORTE">PASAPORTE</option>
+                    </select>
+                </div>
+
+                <div class="d-flex justify-content-center gap-3">
+                    <button type="button" class="btn btn-lg btn-outline-success shadow-sm px-4"
+                        (click)="editar()">
+                        <i class="bi bi-pencil-square me-2"></i> EDITAR
+                    </button>
+                    <button type="button" class="btn btn-lg btn-outline-secondary shadow-sm px-4"
+                        (click)="cancelar()">
+                        <i class="bi bi-x-circle me-2"></i> CANCELAR
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

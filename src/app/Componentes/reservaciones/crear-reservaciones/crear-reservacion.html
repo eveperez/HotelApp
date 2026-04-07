@@ -1,0 +1,60 @@
+<div class="container py-5">
+    <div class="card shadow-lg border-0 rounded-3">
+        <div class="card-header bg-light text-center py-4">
+            <h2 class="fw-bold text-secondary m-0">CREAR RESERVACIÓN</h2>
+        </div>
+
+        <div class="card-body p-4">
+            <form>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">HUÉSPED:</label>
+                    <select class="form-select form-select-lg shadow-sm" name="huespedId"
+                        [(ngModel)]="reservacion.huespedId">
+                        <option [ngValue]="0" disabled>Selecciona un huesped</option>
+                        @for (huesped of huespedes; track huesped.id) {
+                        <option [ngValue]="huesped.id">
+                            {{huesped.id}} — {{huesped.nombre}}
+                        </option>
+                        }
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">HABITACIÓN:</label>
+                    <select class="form-select form-select-lg shadow-sm" name="habitacionId"
+                        [(ngModel)]="reservacion.habitacionId">
+                        <option [ngValue]="0" disabled>Selecciona una habitacion</option>
+                        @for (habitacion of habitaciones; track habitacion.id) {
+                        <option [ngValue]="habitacion.id">
+                            {{habitacion.id}} — Hab. {{habitacion.numero}} ({{habitacion.tipo}}) —
+                            ${{habitacion.precioPorNoche}}/noche
+                        </option>
+                        }
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">FECHA INICIO:</label>
+                    <input type="date" class="form-control form-control-lg shadow-sm" name="fechaInicio"
+                        [(ngModel)]="reservacion.fechaInicio">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">FECHA FIN:</label>
+                    <input type="date" class="form-control form-control-lg shadow-sm" name="fechaFin"
+                        [(ngModel)]="reservacion.fechaFin">
+                </div>
+
+                <div class="d-flex justify-content-center gap-3">
+                    <button type="button" class="btn btn-lg btn-outline-success shadow-sm px-4" (click)="crear()">
+                        <i class="bi bi-check-circle me-2"></i> CREAR
+                    </button>
+                    <button type="button" class="btn btn-lg btn-outline-secondary shadow-sm px-4" (click)="cancelar()">
+                        <i class="bi bi-x-circle me-2"></i> CANCELAR
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

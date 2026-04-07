@@ -1,0 +1,68 @@
+<div class="container py-5">
+    <div class="card shadow-lg border-0 rounded-3">
+        <div class="card-header bg-light text-center py-4">
+            <h2 class="fw-bold text-secondary m-0">EDICIÓN DE HABITACIÓN</h2>
+        </div>
+
+        <div class="card-body p-4">
+            <form>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">ID:</label>
+                    <input type="number" class="form-control form-control-lg shadow-sm"
+                        name="id" [(ngModel)]="habitacionId" readonly>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">NÚMERO:</label>
+                    <input type="number" class="form-control form-control-lg shadow-sm"
+                        name="numero" [(ngModel)]="habitacion.numero">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">TIPO:</label>
+                    <select class="form-select form-select-lg shadow-sm"
+                        name="tipo" [(ngModel)]="habitacion.tipo">
+                        <option value="SIMPLE">SIMPLE</option>
+                        <option value="DOBLE">DOBLE</option>
+                        <option value="SUITE">SUITE</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">PRECIO POR NOCHE:</label>
+                    <input type="number" class="form-control form-control-lg shadow-sm"
+                        name="precioPorNoche" [(ngModel)]="habitacion.precioPorNoche">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">CAPACIDAD:</label>
+                    <input type="number" class="form-control form-control-lg shadow-sm"
+                        name="capacidad" [(ngModel)]="habitacion.capacidad">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">PISO:</label>
+                    <input type="number" class="form-control form-control-lg shadow-sm"
+                        name="piso" [(ngModel)]="habitacion.piso">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">DESCRIPCIÓN:</label>
+                    <textarea class="form-control shadow-sm" rows="3"
+                        name="descripcion" [(ngModel)]="habitacion.descripcion"></textarea>
+                </div>
+
+                <div class="d-flex justify-content-center gap-3">
+                    <button type="button" class="btn btn-lg btn-outline-success shadow-sm px-4"
+                        (click)="editar()">
+                        <i class="bi bi-pencil-square me-2"></i> EDITAR
+                    </button>
+                    <button type="button" class="btn btn-lg btn-outline-secondary shadow-sm px-4"
+                        (click)="cancelar()">
+                        <i class="bi bi-x-circle me-2"></i> CANCELAR
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

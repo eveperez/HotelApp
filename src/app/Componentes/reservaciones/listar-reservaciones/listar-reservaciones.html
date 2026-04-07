@@ -1,0 +1,108 @@
+<div class="container py-5">
+    <div class="card shadow-lg border-0 rounded-3">
+
+        <div class="card-header text-center bg-light py-4">
+            <h2 class="fw-bold text-secondary m-0">LISTA DE RESERVACIONES</h2>
+
+            <div class="d-flex justify-content-center my-4">
+                <div class="input-group input-group-lg w-50 shadow-sm">
+                    <span class="input-group-text bg-info text-white">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <input type="number" class="form-control" placeholder="Buscar por ID..." [(ngModel)]="idBusqueda"
+                        (ngModelChange)="buscar($event)">
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body p-0">
+            <table class="table table-striped table-hover align-middle">
+                <thead class="table-info">
+                    <tr class="text-center">
+                        <th>ID</th>
+                        <th>HUESPED ID</th>
+                        <th>HABITACION ID</th>
+                        <th>FECHA INICIO</th>
+                        <th>FECHA FIN</th>
+                        <th>TOTAL</th>
+                        <th>ESTATUS</th>
+                        <th>FECHA CREACION</th>
+                        <th>ACCIONES</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (reservacion of reservaciones; track reservacion.id) {
+                    <tr class="text-center">
+                        <td>{{reservacion.id}}</td>
+                        <td>{{reservacion.huespedId}}</td>
+                        <td>{{reservacion.habitacionId}}</td>
+                        <td>{{reservacion.fechaInicio}}</td>
+                        <td>{{reservacion.fechaFin}}</td>
+                        <td>{{reservacion.total | currency: 'MXN':'symbol':'1.2-2'}}</td>
+                        <td>
+                            @if (reservacion.estatus === 'PENDIENTE') {
+                            <span class="badge bg-warning text-dark">PENDIENTE</span>
+                            } @else if (reservacion.estatus === 'CONFIRMADA') {
+                            <span class="badge bg-primary">CONFIRMADA</span>
+                            } @else if (reservacion.estatus === 'EN_CURSO') {
+                            <span class="badge bg-info text-dark">EN CURSO</span>
+                            } @else if (reservacion.estatus === 'FINALIZADA') {
+                            <span class="badge bg-success">FINALIZADA</span>
+                            } @else {
+                            <span class="badge bg-danger">CANCELADA</span>
+                            }
+                        </td>
+                        <td>{{reservacion.fechaCreacion}}</td>
+                        <td>
+                            <div class="d-flex justify-content-center gap-1 flex-wrap">
+
+                                @if (reservacion.estatus === 'PENDIENTE') {
+                                <button class="btn btn-sm btn-outline-primary shadow-sm"
+                                    (click)="cambiarEstado(reservacion, 'confirmar')" title="Confirmar">
+                                    <i class="bi bi-check-circle"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger shadow-sm"
+                                    (click)="cambiarEstado(reservacion, 'cancelar')" title="Cancelar">
+                                    <i class="bi bi-x-circle"></i>
+                                </button>
+                                }
+
+                                @if (reservacion.estatus === 'CONFIRMADA') {
+                                <button class="btn btn-sm btn-outline-info shadow-sm"
+                                    (click)="cambiarEstado(reservacion, 'iniciar')" title="Iniciar">
+                                    <i class="bi bi-play-circle"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger shadow-sm"
+                                    (click)="cambiarEstado(reservacion, 'cancelar')" title="Cancelar">
+                                    <i class="bi bi-x-circle"></i>
+                                </button>
+                                }
+
+                                @if (reservacion.estatus === 'EN_CURSO') {
+                                <button class="btn btn-sm btn-outline-success shadow-sm"
+                                    (click)="cambiarEstado(reservacion, 'finalizar')" title="Finalizar">
+                                    <i class="bi bi-flag"></i>
+                                </button>
+                                }
+
+                                <button class="btn btn-sm btn-outline-danger shadow-sm" (click)="eliminar(reservacion)"
+                                    title="Eliminar">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+
+                            </div>
+                        </td>
+                    </tr>
+                    } @empty {
+                    <tr>
+                        <td class="text-center text-muted py-4" colspan="9">
+                            No existen reservaciones registradas.
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
